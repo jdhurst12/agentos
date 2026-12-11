@@ -186,8 +186,8 @@ function mockTransport(agentId: string): ReadableStream {
 
 // ── Route handler ─────────────────────────────────────────────────────────
 
-export async function POST(req: NextRequest, { params }: { params: { agentId: string } }) {
-  const { agentId } = params
+export async function POST(req: NextRequest, { params }: { params: Promise<{ agentId: string }> }) {
+  const { agentId } = await params
   const body = await req.json().catch(() => ({}))
   const message: string = body.message ?? ''
   const sessionKey: string = body.sessionKey ?? 'main'
@@ -217,8 +217,8 @@ export async function POST(req: NextRequest, { params }: { params: { agentId: st
 
 // ── Health ping ───────────────────────────────────────────────────────────
 
-export async function GET(_req: NextRequest, { params }: { params: { agentId: string } }) {
-  const { agentId } = params
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ agentId: string }> }) {
+  const { agentId } = await params
   const agent = BUILTIN_AGENTS.find(a => a.id === agentId)
   const endpoint = agent?.endpoint ?? ''
 
